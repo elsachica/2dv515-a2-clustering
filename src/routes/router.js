@@ -7,11 +7,11 @@
 
 import express from 'express'
 import http from 'node:http'
-import { router as recommendationRouter } from './recommendationRouter.js'
+import { router as clusterRouter } from './clusterRouter.js'
 
 export const router = express.Router()
 
-router.use('/api/recommendations', recommendationRouter)
+router.use('/api/cluster', clusterRouter)
 
 router.get('/', (req, res) => {
   res.render('index')
