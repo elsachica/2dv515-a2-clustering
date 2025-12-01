@@ -1,75 +1,58 @@
-# A2 - Clustering
+# Blog Clustering – K-means with Pearson Similarity
 
-## Description
+This project implements K-means clustering using Pearson similarity on a blog dataset. The results are presented in a web client via a REST API.
 
-* In this assignment, you shall implement clustering on the blogs dataset containing 99 blogs.
-* You can use any programming language you like.
-* You shall present your application and code at an oral examination.
+## Features
 
-## Submission instructions
+- **K-means Clustering with Pearson Similarity:** The algorithm groups blogs based on word frequencies, using Pearson distance as the similarity measure.
+- **Runs on Blog Data:** The algorithm is executed on the provided blog dataset (`src/data/blogdata.txt`) with 5 clusters.
+- **Iteration:** The algorithm runs for a specified number of iterations (default: 100).
+- **Result Presentation:** The result is returned as a list of clusters, each containing the assigned blogs.
+- **REST Web Service:**  
+  - The client sends a request to the server (`/api/cluster/kmeans`).
+  - The server responds with JSON data.
+  - The client decodes and displays the clusters in the browser.
 
-See the [Deadlines and Submissions](https://coursepress.lnu.se/courses/web-intelligence/study-guide/deadlines-and-submissions) page.
+## Getting Started
 
-## Requirements
+### Installation
 
-<table>
-  <tr>
-    <th>Grade</th>
-    <th>Requirements</th>
-  </tr>
-  <tr>
-    <td>E</td>
-    <td>
-      <ul>
-        <li>Implement K-means Clustering with Pearson similarity.</li>
-        <li>Run the algorithm on the <em>blog data</em> dataset (see <a href="https://coursepress.lnu.se/courses/web-intelligence/assignments/datasets">Datasets</a> page) with five clusters.</li>
-        <li>The iteration shall stop after a specified number of iterations.</li>
-        <li>Present the result as a list of clusters and their assignments.</li>
-        <li>Implement the system using a REST web service where:
-          <ol>
-            <li>client sends a request to a server.</li>
-            <li>the server responds with <em>json</em> data.</li>
-            <li>the <em>json</em> data is decoded and presented in a client GUI.</li>
-          </ol>
-        </li>
-      </ul>
-    </td>
-  </tr>
-  <tr>
-    <td>C-D</td>
-    <td>
-      <ul>
-        <li>Instead of stopping after a specified number of iterations, you shall implement functionality for stopping when no new assignments are made.</li>
-        <li>Each cluster must keep track of the previous assignment, and a check is made if the new cluster assignment matches the previous one.</li>
-      </ul>
-    </td>
-  </tr>
-  <tr>
-    <td>A-B</td>
-    <td>
-      <ul>
-        <li>Implement Hierarchical Clustering with Pearson similarity.</li>
-        <li>Run the algorithm on the <em>blog data</em> dataset.</li>
-        <li>Present the result as an interactive tree in the client GUI (it shall be possible to expand/collapse branches).</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+1. Clone the repository and install dependencies:
+   ```sh
+   npm install
+   ```
 
-## Test cases
+2. Start the server:
+   ```sh
+   npm run dev
+   ```
 
-### K-means
+3. Open your browser and go to [http://localhost:3002](http://localhost:3002).
 
-K-means is not deterministic (the results differ between runs), but you usually find related blogs such as the Google and search engine blogs in one cluster as shown here:
+### Usage
 
-![resources/A2-Kmeans.png](.readme/A2-Kmeans.png)
+- Click the **"Show clusters"** button to fetch and display the blog clusters.
+- The clusters are shown as lists of blog names in each group.
 
->Note that you can make some performance improvements to speed up the cluster generation. In comparison, my implementation in Python takes around 3 seconds to generate the clusters and build a JSON response.
+## File Structure
 
-### Hierarchical
+- `src/models/kmeans.js` – K-means algorithm with Pearson distance.
+- `src/models/pearson.js` – Pearson distance calculation.
+- `src/models/convertToJson.js` – Parser for `blogdata.txt`.
+- `src/controller/clusterController.js` – API controller.
+- `src/routes/clusterRouter.js` – API router.
+- `public/index.js` – Client-side JS for fetching and displaying clusters.
+- `public/style.css` – Basic styling.
+- `src/views/index.ejs` – Main web client page.
 
-Hierarchical clustering always gives the same result. The tree is too large to show here, but if you get the branch shown below, it most likely works correctly:
+## Requirements Fulfilled
 
-![resources/A2-Hierarchical.png](.readme/A2-Hierarchical.png)
+- [x] K-means with Pearson similarity.
+- [x] Runs on blog data with 5 clusters.
+- [x] Iteration stops after a specified number of rounds.
+- [x] Results presented as a list of clusters and their assignments.
+- [x] REST API with JSON response and client GUI.
 
->Note that there are many performance improvements you can make to speed up tree generation. As a comparison, my implementation in Python takes around 10 seconds to generate the tree and build a JSON response.
+## Notes
+
+- The algorithm is non-deterministic, so results may vary between runs.
