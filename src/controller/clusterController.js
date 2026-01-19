@@ -19,7 +19,7 @@ export class ClusterController {
       const { blogs } = await parseBlogData(dataPath)
       const vectors = blogs.map((b) => b.vector)
       const names = blogs.map((b) => b.name)
-      const clusters = kmeans(vectors, 5, 100)
+      const clusters = kmeans(vectors, 5, 20)
       res.json({ clusters, names })
     } catch (err) {
       next(err)

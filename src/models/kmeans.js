@@ -8,7 +8,7 @@ import pearson from './pearson.js'
  * @param {number} maxIterations - Max number of iterations.
  * @returns {object[]} Array of clusters with their assigned indices.
  */
-export function kmeans (data, k, maxIterations = 100) {
+export function kmeans (data, k, maxIterations = 20) {
   const nWords = data[0].length
   const nBlogs = data.length
 
